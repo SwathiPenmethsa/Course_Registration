@@ -1,17 +1,10 @@
-# Build output
-[Bb]in/
-[Oo]bj/
-
-# IDE files
+**/bin/
+**/obj/
 .vs/
 .vscode/
 *.user
 *.suo
-
-# Test results
-[Tt]est[Rr]esult*/
-
-# Local environment and secrets
+TestResults/
 .env
 .env.*
 !.env.example
