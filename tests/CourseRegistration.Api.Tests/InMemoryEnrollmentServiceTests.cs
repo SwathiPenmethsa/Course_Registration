@@ -11,10 +11,10 @@ public sealed class InMemoryEnrollmentServiceTests
     {
         var service = CreateService(capacity: 2);
 
-        var result = service.Enroll("ada", Prerequisites);
+        var result = service.Enroll("Juana", Prerequisites);
 
         Assert.Equal(EnrollmentStatus.Enrolled, result.Status);
-        Assert.Equal(["ada"], service.GetStatus().EnrolledLearners);
+        Assert.Equal(["Juana"], service.GetStatus().EnrolledLearners);
         Assert.Equal(1, service.GetStatus().AvailableSeats);
     }
 
@@ -22,7 +22,7 @@ public sealed class InMemoryEnrollmentServiceTests
     public void AddsEligibleLearnerToWaitlistWhenCourseIsFull()
     {
         var service = CreateService(capacity: 1);
-        service.Enroll("ada", Prerequisites);
+        service.Enroll("Juana", Prerequisites);
 
         var result = service.Enroll("ben", Prerequisites);
 
@@ -34,9 +34,9 @@ public sealed class InMemoryEnrollmentServiceTests
     public void DuplicateEnrollmentDoesNotCreateAnotherRecord()
     {
         var service = CreateService(capacity: 1);
-        service.Enroll("ada", Prerequisites);
+        service.Enroll("Juana", Prerequisites);
 
-        var result = service.Enroll("ADA", Prerequisites);
+        var result = service.Enroll("Juana", Prerequisites);
         var status = service.GetStatus();
 
         Assert.Equal(EnrollmentStatus.AlreadyRegistered, result.Status);
@@ -48,7 +48,7 @@ public sealed class InMemoryEnrollmentServiceTests
     public void DuplicateWaitlistRequestDoesNotCreateAnotherEntry()
     {
         var service = CreateService(capacity: 1);
-        service.Enroll("ada", Prerequisites);
+        service.Enroll("Juana", Prerequisites);
         service.Enroll("ben", Prerequisites);
 
         var result = service.Enroll("ben", Prerequisites);
@@ -61,11 +61,11 @@ public sealed class InMemoryEnrollmentServiceTests
     public void DropPromotesEarliestWaitlistedLearner()
     {
         var service = CreateService(capacity: 1);
-        service.Enroll("ada", Prerequisites);
+        service.Enroll("Juana", Prerequisites);
         service.Enroll("ben", Prerequisites);
         service.Enroll("cy", Prerequisites);
 
-        var result = service.Drop("ada");
+        var result = service.Drop("Juana");
         var status = service.GetStatus();
 
         Assert.Equal(EnrollmentStatus.Dropped, result.Status);
@@ -80,7 +80,7 @@ public sealed class InMemoryEnrollmentServiceTests
     {
         var service = CreateService(capacity: 1);
 
-        var result = service.Enroll("ada", completedPrerequisites: []);
+        var result = service.Enroll("Juana", completedPrerequisites: []);
 
         Assert.Equal(EnrollmentStatus.PrerequisiteNotMet, result.Status);
         Assert.Empty(service.GetStatus().EnrolledLearners);
@@ -91,12 +91,12 @@ public sealed class InMemoryEnrollmentServiceTests
     public void InvalidAndRepeatedDropsDoNotChangeState()
     {
         var service = CreateService(capacity: 1);
-        service.Enroll("ada", Prerequisites);
+        service.Enroll("Juana", Prerequisites);
         service.Enroll("ben", Prerequisites);
 
         var blankDrop = service.Drop(" ");
-        var firstDrop = service.Drop("ada");
-        var repeatedDrop = service.Drop("ada");
+        var firstDrop = service.Drop("Juana");
+        var repeatedDrop = service.Drop("Juana");
         var status = service.GetStatus();
 
         Assert.Equal(EnrollmentStatus.InvalidRequest, blankDrop.Status);
